@@ -1,0 +1,309 @@
+/* These colors and sizing rules keep the page easy to update. */
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #23332d;
+  background: #f5f7f2;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --green: #27765a;
+  --green-dark: #1d5e47;
+  --muted: #78847e;
+  --line: #e7ebe5;
+}
+
+/* A simple reset makes sizing predictable across browsers. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* The header places the project name and short note on one line. */
+.site-header {
+  width: min(100% - 48px, 1040px);
+  min-height: 76px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #23332d;
+  font-size: 19px;
+  font-weight: 750;
+  letter-spacing: -0.5px;
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #dceee4;
+  color: var(--green);
+  font-size: 17px;
+}
+
+.header-note,
+.site-footer {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* The main content stays centered and grows to fill the page. */
+.page-content {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 48px 24px 64px;
+}
+
+/* The card gives the to-do list a clear, calm space of its own. */
+.todo-card {
+  width: min(100%, 560px);
+  padding: 40px;
+  border: 1px solid #edf0ea;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 16px 48px rgb(34 55 43 / 7%);
+}
+
+.card-heading {
+  margin-bottom: 30px;
+}
+
+.eyebrow {
+  margin: 0 0 11px;
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1.4px;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 8px;
+  font-size: clamp(30px, 5vw, 38px);
+  letter-spacing: -1.5px;
+}
+
+.intro {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* The input and button sit together on wider screens. */
+.task-form {
+  display: flex;
+  gap: 10px;
+}
+
+.task-form input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 15px;
+  border: 1px solid #dfe5df;
+  border-radius: 10px;
+  outline: none;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.task-form input::placeholder {
+  color: #a1aaa4;
+}
+
+.task-form input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgb(39 118 90 / 12%);
+}
+
+.add-button {
+  min-height: 48px;
+  padding: 0 17px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 10px;
+  background: var(--green);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.add-button:hover {
+  background: var(--green-dark);
+}
+
+.add-button:active {
+  transform: translateY(1px);
+}
+
+.add-button:focus-visible,
+.delete-button:focus-visible,
+.brand:focus-visible {
+  outline: 3px solid #9bcdb3;
+  outline-offset: 3px;
+}
+
+.add-button span {
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+/* This row labels the list and shows how many tasks are in it. */
+.list-heading {
+  margin-top: 34px;
+  padding-bottom: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+
+.list-heading h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.task-count {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Each task gets its own row and a button to remove it. */
+.task-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.task-item {
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.task-text {
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.delete-button {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #929d96;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.delete-button:hover {
+  background: #fff0ed;
+  color: #bd5548;
+}
+
+/* The message appears only when the list is empty. */
+.empty-message {
+  margin: 0;
+  padding: 24px 8px 8px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.empty-message[hidden] {
+  display: none;
+}
+
+/* This hidden label is available to screen readers. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+/* The footer stays centered below the main content. */
+.site-footer {
+  padding: 0 24px 24px;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* On small screens the card and controls get a little more room. */
+@media (max-width: 520px) {
+  .site-header {
+    width: calc(100% - 36px);
+    min-height: 66px;
+  }
+
+  .header-note {
+    max-width: 145px;
+    text-align: right;
+  }
+
+  .page-content {
+    padding: 30px 18px 48px;
+  }
+
+  .todo-card {
+    padding: 28px 22px;
+    border-radius: 16px;
+  }
+
+  .task-form {
+    flex-direction: column;
+  }
+
+  .add-button {
+    width: 100%;
+  }
+}
