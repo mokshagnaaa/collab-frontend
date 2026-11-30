@@ -1,68 +1,66 @@
+
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="A simple to-do list for keeping track of your tasks."
-    />
-    <title>Little List | To-do</title>
-    <link rel="stylesheet" href="style.css" />
-    <script src="script.js" defer></script>
-  </head>
-  <body>
-    <!-- The header introduces the project. -->
-    <header class="site-header">
-      <a class="brand" href="#" aria-label="Little List home">
-        <span class="brand-mark" aria-hidden="true">✓</span>
-        <span>little list</span>
-      </a>
-      <p class="header-note">A little progress, one task at a time.</p>
-    </header>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple to-do list application.">
+  <title>Little List | Add Task</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
 
-    <!-- The main area contains the form and the task list. -->
-    <main class="page-content">
-      <section class="todo-card" aria-labelledby="page-title">
-        <div class="card-heading">
-          <p class="eyebrow">YOUR DAY, MADE LIGHTER</p>
-          <h1 id="page-title">Things to do</h1>
-          <p class="intro">Write it down. Make room to get it done.</p>
-        </div>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">✓</span>
+      <span>little list</span>
+    </a>
+    <a class="nav-link" href="tasks.html">My Tasks →</a>
+  </header>
 
-        <!-- This form lets you add a task to the list. -->
-        <form class="task-form" id="task-form">
-          <label class="sr-only" for="task-input">Add a task</label>
-          <input
-            id="task-input"
-            name="task"
-            type="text"
-            placeholder="e.g. Water the plants"
-            maxlength="120"
-            autocomplete="off"
-            required
-          />
-          <button class="add-button" type="submit">
-            <span aria-hidden="true">+</span>
-            Add task
-          </button>
-        </form>
-
-        <!-- JavaScript fills this list with the tasks you add. -->
-        <div class="list-heading">
-          <h2>Your list</h2>
-          <span class="task-count" id="task-count" aria-live="polite">0 tasks</span>
-        </div>
-        <ul class="task-list" id="task-list" aria-label="Your tasks"></ul>
-        <p class="empty-message" id="empty-message">
-          Nothing on your list yet. Add a task to get started.
+  <main class="page-content">
+    <section class="todo-card">
+      <div class="card-heading">
+        <p class="eyebrow">YOUR DAY, MADE LIGHTER</p>
+        <h1>Things to do</h1>
+        <p class="intro">
+          Write it down. Make room to get it done.
         </p>
-      </section>
-    </main>
+      </div>
 
-    <!-- The footer closes the page with a small note. -->
-    <footer class="site-footer">
-      <p>Made for your next small win.</p>
-    </footer>
-  </body>
+      <form class="task-form" id="task-form">
+        <label class="sr-only" for="task-input">Add a task</label>
+        <input
+          id="task-input"
+          type="text"
+          placeholder="e.g. Water the plants"
+          maxlength="120"
+          autocomplete="off"
+          required
+        >
+        <button class="add-button" type="submit">
+          + Add task
+        </button>
+      </form>
+
+      <p class="helper-text">
+        Your task will open as a card on the next page.
+      </p>
+
+      <div class="list-heading">
+        <h2>Stay productive</h2>
+      </div>
+
+      <p class="empty-message">
+        Small steps lead to big achievements!
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Made for your next small win.</p>
+  </footer>
+
+</body>
 </html>

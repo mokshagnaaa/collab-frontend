@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Little List | My Tasks</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="tasks.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">✓</span>
+      <span>little list</span>
+    </a>
+    <a class="nav-link" href="index.html">+ Add New Task</a>
+  </header>
+
+  <main class="page-content">
+    <section class="todo-card tasks-card">
+      <div class="card-heading">
+        <p class="eyebrow">YOUR PERSONAL SPACE</p>
+        <h1>My Tasks</h1>
+        <p class="intro">
+          Every small step counts. Keep moving forward!
+        </p>
+      </div>
+
+      <div class="list-heading">
+        <h2>Your task cards</h2>
+        <span class="task-count" id="task-count">0 tasks</span>
+      </div>
+
+      <div class="task-grid" id="task-grid"></div>
+
+      <p class="empty-message" id="empty-message">
+        No tasks available. Add your first task!
+      </p>
+
+      <a href="index.html" class="back-link">
+        ← Back to Add Task
+      </a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Made for your next small win.</p>
+  </footer>
+
+</body>
+</html>
